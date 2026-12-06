@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PHONE, SHOW_PHONE } from "@/lib/contact-info";
+import { LogoBadge } from "@/components/site/LogoBadge";
 
 export function SiteFooter() {
   return (
@@ -9,9 +10,7 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-10 lg:px-10">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
-            <span className="inline-block bg-card px-4 py-2">
-              <img src="/bluesignpr-logo.webp" alt="Blue Sign PR" className="h-16 w-auto" loading="lazy" />
-            </span>
+            <LogoBadge imgClassName="h-20" className="px-4 py-3" />
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-on-navy-muted">
               Your consultancy group. Because the most important part of us, it is you.
             </p>

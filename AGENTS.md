@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Team profiles may ship before their photo or biography exists: keep `Member.photo` and `Member.bio` optional in `src/data/team.ts` and keep the monogram-plus-"to be published" fallback in `src/routes/team.tsx`, so incomplete profiles still render.

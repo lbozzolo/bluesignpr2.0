@@ -32,7 +32,7 @@ const contactItems = [
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-function ContactPage() {
+export function ContactPage() {
   const [status, setStatus] = useState<Status>("idle");
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

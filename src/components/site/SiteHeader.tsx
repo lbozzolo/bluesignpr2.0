@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LogoBadge } from "@/components/site/LogoBadge";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -36,14 +37,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link to="/" className="flex items-center" aria-label="Blue Sign PR home">
-          <span
-            className={cn(
-              "flex items-center bg-card px-3 py-1 transition-all duration-500",
-              scrolled ? "shadow-none" : "shadow-elegant",
-            )}
-          >
-            <img src="/bluesignpr-logo.webp" alt="Blue Sign PR" className="h-14 w-auto object-contain" />
-          </span>
+          <LogoBadge imgClassName="h-14 md:h-16" className="px-3 py-1.5" />
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex">

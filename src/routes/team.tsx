@@ -22,7 +22,28 @@ export const Route = createFileRoute("/team")({
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
 
-function TeamPage() {
+const TITLES = /^(mr|mrs|ms|dr|prof|arch|gen|eng)\.?$/i;
+const CREDENTIALS = /^(phd|phd|mba|bba|msc|sc|mtech|btech|md)$/i;
+
+function initials(name: string) {
+  const words = name
+    .replace(/[^A-Za-zÀ-ÿ\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !TITLES.test(w) && !CREDENTIALS.test(w));
+  const first = words[0]?.[0] ?? "";
+  const last = words.length > 1 ? (words[words.length - 1]?.[0] ?? "") : "";
+  return (first + last).toUpperCase();
+}
+
+function Monogram({ name, className = "" }: { name: string; className?: string }) {
+  return (
+    <div className={`flex h-full w-full items-center justify-center ${className}`}>
+      <span className="font-display text-7xl tracking-wide text-silver">{initials(name)}</span>
+    </div>
+  );
+}
+
+export function TeamPage() {
   const [active, setActive] = useState<Member | null>(null);
 
   return (
@@ -78,14 +99,20 @@ function TeamPage() {
           {active && (
             <div className="grid md:grid-cols-5">
               <div className="relative bg-navy-gradient md:col-span-2">
-                <img src={active.photo} alt={active.name} className="h-72 w-full scale-[1.06] object-cover md:h-full" />
+                {active.photo ? (
+                  <img src={active.photo} alt={active.name} className="h-72 w-full object-cover object-top md:h-full" />
+                ) : (
+                  <Monogram name={active.name} className="h-72 md:h-full" />
+                )}
                 <div className="absolute inset-0 shadow-[inset_0_0_0_1px_var(--silver-line)]" />
               </div>
               <div className="p-8 md:col-span-3 md:p-10">
                 <p className="eyebrow text-navy-soft">{active.role}</p>
                 <DialogTitle className="mt-3 font-display text-4xl font-medium text-primary">{active.name}</DialogTitle>
                 <div className="silver-rule my-6 w-24" />
-                <DialogDescription className="text-[0.95rem] leading-relaxed text-muted-foreground">{active.bio}</DialogDescription>
+                <DialogDescription className="text-[0.95rem] leading-relaxed text-muted-foreground">
+                  {active.bio ?? "Full biography to be published."}
+                </DialogDescription>
               </div>
             </div>
           )}
@@ -99,12 +126,16 @@ function MemberCard({ m, onOpen }: { m: Member; onOpen: () => void }) {
   return (
     <button onClick={onOpen} className="group block w-full text-left">
       <div className="relative aspect-[4/5] overflow-hidden bg-navy-gradient shadow-card">
-        <img
-          src={m.photo}
-          alt={m.name}
-          loading="lazy"
-          className="h-full w-full scale-[1.06] object-cover grayscale-[35%] transition-all duration-[1200ms] ease-out group-hover:scale-[1.1] group-hover:grayscale-0"
-        />
+        {m.photo ? (
+          <img
+            src={m.photo}
+            alt={m.name}
+            loading="lazy"
+            className="h-full w-full scale-[1.06] object-cover grayscale-[35%] transition-all duration-[1200ms] ease-out group-hover:scale-[1.1] group-hover:grayscale-0"
+          />
+        ) : (
+          <Monogram name={m.name} />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy/10 to-transparent" />
         <div className="absolute inset-3 border border-silver-line transition-all duration-700 group-hover:inset-2" />
         <span className="glass-shine absolute right-5 bottom-5 flex size-10 items-center justify-center border border-silver-line text-primary-foreground backdrop-blur-sm">
