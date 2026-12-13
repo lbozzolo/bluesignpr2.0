@@ -74,9 +74,7 @@ describe("Team roster", () => {
     }
   });
 
-  // The new consultants' photos have not been delivered yet: they render a
-  // monogram for now. Remove .skip once their files are in public/images/team.
-  it.skip("gives every consultant from the new profiles document a photo", () => {
+  it("gives every consultant from the new profiles document a photo", () => {
     for (const m of members) expect(m.photo, m.name).toBeTruthy();
   });
 });
