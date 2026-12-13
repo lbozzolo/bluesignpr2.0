@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl, orgRef, pageHead } from "@/lib/seo";
 import { useState, type FormEvent } from "react";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
@@ -7,16 +8,14 @@ import { Button } from "@/components/ui/button";
 import { PHONE, SHOW_PHONE, WHATSAPP_URL } from "@/lib/contact-info";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Blue Sign PR" },
-      { name: "description", content: `Contact Blue Sign PR: 29 Howard Street, North Shields, UK.${SHOW_PHONE ? ` Phone ${PHONE.display},` : ""} email ceo@bluesignpr.com.` },
-      { property: "og:title", content: "Contact — Blue Sign PR" },
-      { property: "og:description", content: "Do you have any question? Get in touch with our consultants." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/contact",
+      title: "Contact — Blue Sign PR",
+      description: `Contact Blue Sign PR: 29 Howard Street, North Shields, Tyne & Wear NE30 1AR, UK.${SHOW_PHONE ? ` Phone ${PHONE.display},` : ""} Email ceo@bluesignpr.com or request a consultation online.`,
+      ogDescription: "Do you have any question? Get in touch with our consultants.",
+      jsonLd: [{ "@context": "https://schema.org", "@type": "ContactPage", url: absoluteUrl("/contact"), about: orgRef }],
+    }),
   component: ContactPage,
 });
 

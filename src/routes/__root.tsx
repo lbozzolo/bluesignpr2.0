@@ -82,8 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Blue Sign PR — International Consultancy Group" },
       { name: "description", content: "Blue Sign PR is an international consultancy group offering business solutions, strategic investments and institutional relations in over 20 countries." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#0d1b2e" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

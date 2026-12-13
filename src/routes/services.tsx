@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absoluteUrl, orgRef, pageHead } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 import imgBusiness from "@/assets/svc-business.jpg";
 import imgInvest from "@/assets/svc-investments.jpg";
@@ -9,16 +10,26 @@ import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — Blue Sign PR" },
-      { name: "description", content: "Business solutions, strategic investments, policy consultancy, cultural management, VIP services and national development." },
-      { property: "og:title", content: "Services — Blue Sign PR" },
-      { property: "og:description", content: "Six areas of international consultancy delivered through our global network." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/services",
+      title: "Services — Blue Sign PR",
+      description:
+        "International consultancy services: business solutions, strategic investments, policy consultancy, cultural management, VIP services and national development.",
+      ogDescription: "Six areas of international consultancy delivered through our global network.",
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "OfferCatalog",
+          name: "Blue Sign PR consultancy services",
+          url: absoluteUrl("/services"),
+          itemListElement: services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.title, description: s.items.join(", "), provider: orgRef },
+          })),
+        },
+      ],
+    }),
   component: ServicesPage,
 });
 

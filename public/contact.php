@@ -30,6 +30,13 @@ function oneLine(string $value): string
     return trim(preg_replace('/[\r\n]+/', ' ', $value));
 }
 
+// /contact.php was the contact page of the previous site: send visitors who
+// arrive from old links or search results to the new contact page.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' || $_SERVER['REQUEST_METHOD'] === 'HEAD') {
+    header('Location: /contact/', true, 301);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');
     respond(405, ['ok' => false, 'error' => 'method']);

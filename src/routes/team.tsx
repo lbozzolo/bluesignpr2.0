@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl, orgRef, pageHead, SITE_URL } from "@/lib/seo";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { departments, type Member } from "@/data/team";
@@ -7,20 +8,55 @@ import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/team")({
-  head: () => ({
-    meta: [
-      { title: "Our Team — Blue Sign PR" },
-      { name: "description", content: "Meet the Blue Sign PR consultants: administration, marketing, finances, IT and institutional relations across Europe, the Americas, Africa, Asia and the Arab world." },
-      { property: "og:title", content: "Our Team — Blue Sign PR" },
-      { property: "og:description", content: "An international network of senior consultants and institutional relations experts." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/team",
+      title: "Our Team — Blue Sign PR",
+      description:
+        "Meet the Blue Sign PR consultants: administration, marketing, finances, IT and institutional relations across Europe, the Americas, Africa, Asia and the Arab world.",
+      ogDescription: "An international network of senior consultants and institutional relations experts.",
+      jsonLd: [teamJsonLd()],
+    }),
   component: TeamPage,
 });
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
+
+// Biographies only render inside the dialog, so they are also published as
+// structured data for search engines and AI assistants. People listed in more
+// than one department appear once, with all their roles.
+function teamJsonLd() {
+  const people = new Map<string, { member: Member; roles: string[] }>();
+  for (const d of departments)
+    for (const g of d.groups)
+      for (const m of g.members) {
+        const entry = people.get(m.name) ?? { member: m, roles: [] };
+        entry.roles.push(m.role);
+        people.set(m.name, entry);
+      }
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    url: absoluteUrl("/team"),
+    about: orgRef,
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Blue Sign PR consultants",
+      itemListElement: [...people.values()].map(({ member, roles }, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Person",
+          name: member.name,
+          jobTitle: roles.join("; "),
+          ...(member.bio && { description: member.bio }),
+          ...(member.photo && { image: `${SITE_URL}${member.photo}` }),
+          worksFor: orgRef,
+        },
+      })),
+    },
+  };
+}
 
 const TITLES = /^(mr|mrs|ms|dr|prof|arch|gen|eng)\.?$/i;
 const CREDENTIALS = /^(phd|phd|mba|bba|msc|sc|mtech|btech|md)$/i;

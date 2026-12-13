@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { organizationJsonLd, pageHead, websiteJsonLd } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import imgBusiness from "@/assets/svc-business.jpg";
@@ -9,16 +10,16 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionTitle } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Blue Sign PR — Your International Consultancy Group" },
-      { name: "description", content: "Professional advice through smart, educated and empathetic consultants. Over 15 years of experience across more than 20 countries." },
-      { property: "og:title", content: "Blue Sign PR — Your International Consultancy Group" },
-      { property: "og:description", content: "Business solutions, strategic investments and cultural management through an international network of consultants." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: "Blue Sign PR — Your International Consultancy Group",
+      description:
+        "Blue Sign PR is a UK-based international consultancy group: business solutions, strategic investments and cultural management through consultants in more than 20 countries.",
+      ogDescription:
+        "Business solutions, strategic investments and cultural management through an international network of consultants.",
+      jsonLd: [organizationJsonLd, websiteJsonLd],
+    }),
   component: Home,
 });
 

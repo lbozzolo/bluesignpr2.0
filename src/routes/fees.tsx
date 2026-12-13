@@ -1,19 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/fees")({
-  head: () => ({
-    meta: [
-      { title: "Fees & Commissions — Blue Sign PR" },
-      { name: "description", content: "Transparent exclusivity rates from one hour to twelve months, and project-based commissions from 3.5% to 25%." },
-      { property: "og:title", content: "Fees & Commissions — Blue Sign PR" },
-      { property: "og:description", content: "Exclusivity rates and project commissions for Blue Sign PR consultancy." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/fees",
+      title: "Fees & Commissions — Blue Sign PR",
+      description:
+        "Transparent exclusivity rates from one hour to twelve months, and project-based commissions from 3.5% to 25%.",
+      ogDescription: "Exclusivity rates and project commissions for Blue Sign PR consultancy.",
+    }),
   component: FeesPage,
 });
 
