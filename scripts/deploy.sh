@@ -40,7 +40,9 @@ EXCLUDES=(
 SSH=(ssh -p "$PORT" -o BatchMode=yes -o ConnectTimeout=10)
 AS_OWNER="runuser -u $OWNER --"
 # Run a shell script (read from stdin) on the server as the site owner.
-remote() { "${SSH[@]}" "$HOST" "$AS_OWNER bash -s"; }
+# Start in the owner's home: root's /root is unreadable to the owner, which
+# makes tools like find warn that they cannot restore the working directory.
+remote() { "${SSH[@]}" "$HOST" "cd '$HOME_DIR' && $AS_OWNER bash -s"; }
 cd "$(dirname "$0")/.."
 
 echo "→ Checking SSH access to ${HOST}…"
