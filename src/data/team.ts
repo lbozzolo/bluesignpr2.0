@@ -110,7 +110,7 @@ export const departments: Department[] = [
       },
       {
         region: "Maghreb",
-        members: [{ name: "Mr. Ali Alauï", role: "Geostrategy Maghreb", photo: "/images/team/ali.webp", bio: "He is a researcher, writer, and geopolitical analyst. He earned a PhD in International Law and International Relations in March 2007 from the University of Casablanca, Morocco. His areas of specialization are international relations, geopolitics, international law, and sociology. He has published numerous works on Morocco’s foreign policy, the Western Sahara conflict, relations between African nations, and international diplomacy. His work has appeared on various platforms and in media outlets such as openDemocracy, the Robert Lansing Institute, Modern Diplomacy, Haaretz, The Diplomatist, Galicia Digital, Reino de Valencia, and La Nouvelle Chronique, among other journals and publications." }],
+        members: [{ name: "Mr. Ali El Aallaoui", role: "Geostrategy Maghreb", photo: "/images/team/ali.webp", bio: "He is a researcher, writer, and geopolitical analyst. He earned a PhD in International Law and International Relations in March 2007 from the University of Casablanca, Morocco. His areas of specialization are international relations, geopolitics, international law, and sociology. He has published numerous works on Morocco’s foreign policy, the Western Sahara conflict, relations between African nations, and international diplomacy. His work has appeared on various platforms and in media outlets such as openDemocracy, the Robert Lansing Institute, Modern Diplomacy, Haaretz, The Diplomatist, Galicia Digital, Reino de Valencia, and La Nouvelle Chronique, among other journals and publications." }],
       },
       {
         region: "Mashreq",

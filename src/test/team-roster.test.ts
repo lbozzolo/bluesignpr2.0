@@ -16,7 +16,7 @@ describe("Team roster", () => {
     expect(roleOf("Mr. Lisandro Alberto Guevara")).toBe("International Finances Central America");
     expect(roleOf("Mr. Wilfredo Portal Gómez")).toBe("International Relations Caribbean");
     expect(roleOf("Mr. Alex López Corado")).toBe("International Relations Latin America");
-    expect(roleOf("Mr. Ali Alauï")).toBe("Geostrategy Maghreb");
+    expect(roleOf("Mr. Ali El Aallaoui")).toBe("Geostrategy Maghreb");
     expect(roleOf("Mr. Marco Cali")).toBe("International Relations Brazil & Arab Countries");
     expect(roleOf("Mr. Paul de Baas")).toBe("Institutional Relations Suriname");
     expect(roleOf("Mr. Odair Correa")).toBe("Institutional Relations Brazil");
@@ -66,7 +66,7 @@ describe("Team roster", () => {
       "Mr. Odair Correa",
       "Mrs. Arlis Buitrago",
       "Mr. Wilfredo Portal Gómez",
-      "Mr. Ali Alauï",
+      "Mr. Ali El Aallaoui",
       "Mr. Eyal Pinko",
     ]) {
       const m = members.find((x) => x.name === name);
